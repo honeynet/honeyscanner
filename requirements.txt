@@ -1,0 +1,8 @@
+boofuzz
+colorama
+jinja2
+packaging
+paramiko
+PyGithub
+PyYAML
+requests
