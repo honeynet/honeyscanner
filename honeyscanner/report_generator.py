@@ -38,14 +38,11 @@ class ReportGenerator:
             int: The number of unique CVEs.
         """
         path_to_all_cves: Path = self.parent_path / "results" / "all_cves.txt"
-        lines_seen: set[str] = set()
-        unique_lines: list[str] = []
+        if not path_to_all_cves.exists():
+            return 0
         with open(path_to_all_cves, "r") as f:
-            for line in f:
-                if line not in lines_seen:
-                    unique_lines.append(line)
-                    lines_seen.add(line)
-        return len(unique_lines)
+            # strip first, so blank lines and a last line without newline do not count wrong
+            return len({line.strip() for line in f if line.strip()})
 
     def generate(self,
              recommendations: list[str],
